@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# 安装 macOS 定时任务（LaunchAgent）：每天 08:30 与 20:00 各跑一次。
-# 脚本自己会按“工作日/节假日”判断该不该真的去登记，所以多跑几次也没关系。
+# 安装 macOS 定时任务（LaunchAgent）：每周五 08:30 跑一次。
+# 脚本自己会按“工作日/节假日”判断该不该真的去登记。
 set -euo pipefail
 DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 PLIST_NAME="com.holidaycheckin.auto"
@@ -21,10 +21,11 @@ cat > "$DEST" <<PLIST
   <key>StandardOutPath</key><string>$DIR/logs/launchd.out.log</string>
   <key>StandardErrorPath</key><string>$DIR/logs/launchd.err.log</string>
   <key>StartCalendarInterval</key>
-  <array>
-    <dict><key>Hour</key><integer>8</integer><key>Minute</key><integer>30</integer></dict>
-    <dict><key>Hour</key><integer>20</integer><key>Minute</key><integer>0</integer></dict>
-  </array>
+  <dict>
+    <key>Weekday</key><integer>5</integer>
+    <key>Hour</key><integer>8</integer>
+    <key>Minute</key><integer>30</integer>
+  </dict>
   <key>RunAtLoad</key><false/>
 </dict>
 </plist>
@@ -34,4 +35,4 @@ chmod +x "$DIR/scripts/run_once.sh" || true
 launchctl unload "$DEST" 2>/dev/null || true
 launchctl load "$DEST"
 echo "已安装定时任务：$DEST"
-echo "它会在每天 08:30 与 20:00 运行，日志见 $DIR/logs/"
+echo "它会在每个周五 08:30 运行一次，日志见 $DIR/logs/"
