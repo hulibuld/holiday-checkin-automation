@@ -43,5 +43,5 @@ ocr:
   lang: "chi_sim+eng"
 
 schedule:
-  # 只是记录用；真正的定时由 launchd 负责（见 scripts/）
-  daily_times: ["08:30", "20:00"]
+  # 只是记录用；真正的定时由 launchd 负责（见 scripts/install_launchd.sh，每周五 08:30）
+  weekly: "Friday 08:30"
