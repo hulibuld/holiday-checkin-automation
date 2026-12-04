@@ -1,0 +1,11 @@
+# 本地私密配置（含账号密码），绝不提交
+config.yaml
+# 运行产物
+logs/
+screenshots/
+*.log
+# Python
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
