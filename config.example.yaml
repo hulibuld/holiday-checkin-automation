@@ -1,0 +1,47 @@
+# ===== 配置模板 =====
+# 复制本文件为 config.yaml，填入你自己的信息。
+# config.yaml 已被 .gitignore 忽略，不会上传（里面有你的账号密码）。
+
+school:
+  # 办事大厅首页
+  ehall_url: "https://YOUR_SCHOOL_EDU_CN/youke/index.html#/"
+  # 统一身份认证登录地址（一般带 service 参数）。
+  # 提示：在浏览器里点一次"登录"，把地址栏里 authserver 的完整地址复制过来即可。
+  auth_url: "https://YOUR_AUTH_HOST/authserver/login?service=YOUR_SERVICE"
+
+login:
+  # 学号 / 工号
+  username: "YOUR_STUDENT_ID"
+  # 密码
+  password: "YOUR_PASSWORD"
+  # 是否勾选"7天免登录"（true/false）
+  remember_me: true
+
+register:
+  # 去向类型：stay=留校，leave=离校
+  leave_type: "stay"
+  # 留校时间长度（小时）。系统允许 0 小时或很短，这里给 1 小时即可。
+  stay_hours: 1
+  # 本人移动电话（留空则用系统里已绑定的号码）
+  phone: ""
+
+browser:
+  # true=后台无界面运行；false=弹出浏览器窗口（调试时用）
+  headless: true
+  # 页面操作放慢倍数（毫秒），调试时可设为 300
+  slow_mo: 0
+  # 单步最长等待（毫秒）
+  timeout_ms: 45000
+  # 用本机已安装的 Google Chrome：填 "chrome"（推荐，免下载内核）；
+  # 留空 "" 则用 Playwright 自带 Chromium（需先 playwright install chromium）
+  channel: "chrome"
+
+ocr:
+  # tesseract 可执行文件路径，装了 Homebrew 版一般是 /opt/homebrew/bin/tesseract
+  tesseract_cmd: "tesseract"
+  # 识别语言：中文简体 + 英文
+  lang: "chi_sim+eng"
+
+schedule:
+  # 只是记录用；真正的定时由 launchd 负责（见 scripts/）
+  daily_times: ["08:30", "20:00"]
